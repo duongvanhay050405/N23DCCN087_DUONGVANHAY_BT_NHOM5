@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Express App</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; padding: 0 1rem; }
+    input { display: block; width: 100%; padding: 8px; margin: 6px 0; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 8px 20px; background: #1D9E75; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    pre { background: #f4f4f4; padding: 12px; border-radius: 6px; margin-top: 10px; white-space: pre-wrap; }
+    hr { margin: 2rem 0; }
+  </style>
+</head>
+<body>
+
+<h2>Form 1 — GET /api/info</h2>
+<input id="name1" placeholder="Tên">
+<input id="age1" type="number" placeholder="Tuổi">
+<button onclick="sendInfo()">Gửi GET /api/info</button>
+<pre id="res1">Kết quả hiện ở đây...</pre>
+
+<hr>
+
+<h2>Form 2 — POST /api/register</h2>
+<input id="name2" placeholder="Tên">
+<input id="age2" type="number" placeholder="Tuổi">
+<input id="email2" type="email" placeholder="Email">
+<button onclick="sendRegister()">Gửi POST /api/register</button>
+<pre id="res2">Kết quả hiện ở đây...</pre>
+
+<script>
+
+  // ── Form 1: gọi GET /api/info ──────────────────
+  async function sendInfo() {
+    const name = document.getElementById('name1').value;
+    const age  = document.getElementById('age1').value;
+
+    const res  = await fetch(`/api/info?name=${name}&age=${age}`);
+    const data = await res.json();
+
+    document.getElementById('res1').textContent =
+      JSON.stringify(data, null, 2);
+  }
+
+  // ── Form 2: gọi POST /api/register ────────────
+  async function sendRegister() {
+    const name  = document.getElementById('name2').value;
+    const age   = document.getElementById('age2').value;
+    const email = document.getElementById('email2').value;
+
+    const res = await fetch('/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, age, email })
+    });
+    const data = await res.json();
+
+    document.getElementById('res2').textContent =
+      JSON.stringify(data, null, 2);
+  }
+
+</script>
+</body>
+</html>
